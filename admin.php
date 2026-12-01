@@ -83,7 +83,7 @@ $uslugi = $pdo->query(
             <th></th>
         </tr>
     </thead>
-    <tbody>
+    <tbody id="lista-uslug">
         <?php foreach ($uslugi as $usluga): ?>
             <tr>
                 <td><?= htmlspecialchars($usluga['nazwa']) ?></td>
@@ -102,8 +102,8 @@ $uslugi = $pdo->query(
             </div>
 
             <div class="col-lg-4">
-            
-                <form method="post">
+            <div id="status-admin" role="status" aria-live="polite"></div>
+               <form method="post" id="formularz-dodaj">
                     <input type="hidden" name="akcja" value="dodaj">
 
                     <div class="mb-3">
@@ -123,5 +123,6 @@ $uslugi = $pdo->query(
         </div>
     </main>
 
+<script src="admin.js" defer></script>
 </body>
 </html>

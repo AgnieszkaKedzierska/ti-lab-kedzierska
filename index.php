@@ -134,7 +134,7 @@ $cennik = $pdo->query(
     <p id="status" role="status"></p>
 
     <label for="max">Maksymalna cena (zł):</label>
-    <input type="number" id="max" min="0" placeholder="Wszystkie ceny">
+    <input type="number" id="max" min="0">
 
     <table class="price-table">
         <thead>

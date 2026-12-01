@@ -132,6 +132,10 @@ $cennik = $pdo->query(
     <h2>Cennik usług</h2>
 
     <p id="status" role="status"></p>
+
+    <label for="max">Maksymalna cena (zł):</label>
+    <input type="number" id="max" min="0" placeholder="Wszystkie ceny">
+
     <table class="price-table">
         <thead>
             <tr>
@@ -158,30 +162,11 @@ $cennik = $pdo->query(
 <section id="popularnosc">
     <h2>Popularność usług</h2>
 
-    <svg class="wykres-popularnosci"
-     viewBox="0 0 650 <?= count($cennik) * 45 + 20 ?>"
-     role="img" aria-label="Popularność usług">
-
-        <?php foreach ($cennik as $i => $usluga): ?>
-
-            <text x="10" y="<?= $i * 45 + 30 ?>">
-                <?= htmlspecialchars($usluga['nazwa']) ?>
-            </text>
-
-            <rect x="260"
-                  y="<?= $i * 45 + 10 ?>"
-                  width="<?= (int) $usluga['popularnosc'] * 3 ?>"
-                  height="30"
-                  fill="#1a0c53"
-                  rx="4"/>
-
-            <text x="<?= 270 + (int) $usluga['popularnosc'] * 3 ?>"
-                  y="<?= $i * 45 + 30 ?>">
-                <?= (int) $usluga['popularnosc'] ?>
-            </text>
-
-        <?php endforeach; ?>
-
+    <svg id="wykres"
+         class="wykres-popularnosci"
+         viewBox="0 0 650 245"
+         role="img"
+         aria-label="Wykres popularności usług">
     </svg>
 </section>
 

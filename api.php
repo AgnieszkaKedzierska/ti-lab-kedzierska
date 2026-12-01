@@ -25,8 +25,32 @@ try {
         throw new RuntimeException('Brak bazy danych.');
     }
     require __DIR__ . '/baza.php';
-    $uslugi = $pdo->query('SELECT id, nazwa, cena, popularnosc FROM uslugi ORDER BY cena')->fetchAll();
-    odpowiedz(200, $uslugi);
+    
+$max = trim($_GET['max'] ?? '');
+
+if ($max !== '') {
+    if (!ctype_digit($max)) {
+        odpowiedz(400, ['blad' => 'Nieprawidłowa cena.']);
+    }
+
+    $z = $pdo->prepare(
+        'SELECT id, nazwa, cena, popularnosc
+         FROM uslugi
+         WHERE cena <= :max
+         ORDER BY cena'
+    );
+
+    $z->execute(['max' => (int) $max]);
+    $uslugi = $z->fetchAll();
+
+} else {
+    $uslugi = $pdo->query(
+        'SELECT id, nazwa, cena, popularnosc FROM uslugi ORDER BY cena'
+    )->fetchAll();
+}
+
+odpowiedz(200, $uslugi);
+
 } catch (Throwable $blad) {
     error_log($blad->getMessage());
     odpowiedz(500, ['blad' => 'Nie udało się pobrać cennika.']);

@@ -202,3 +202,16 @@ footer a:hover {
 }
 
 
+.wykres-popularnosci {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto
+}
+
+.wykres-popularnosci text {
+    font-family: Calibri, sans-serif;
+    font-size: 16px;
+    fill: #1a0c53;
+}
+

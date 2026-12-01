@@ -6,7 +6,7 @@ $firma = 'Szprycha';
 $rok = date('Y');
 
 $cennik = $pdo->query(
-    'SELECT nazwa, cena FROM uslugi ORDER BY cena'
+    'SELECT nazwa, cena, popularnosc FROM uslugi ORDER BY cena'
 )->fetchAll();
 
 ?>
@@ -152,6 +152,36 @@ $cennik = $pdo->query(
             <?php endforeach; ?>
         </tbody>
     </table>
+</section>
+
+<section id="popularnosc">
+    <h2>Popularność usług</h2>
+
+    <svg class="wykres-popularnosci"
+     viewBox="0 0 650 <?= count($cennik) * 45 + 20 ?>"
+     role="img" aria-label="Popularność usług">
+
+        <?php foreach ($cennik as $i => $usluga): ?>
+
+            <text x="10" y="<?= $i * 45 + 30 ?>">
+                <?= htmlspecialchars($usluga['nazwa']) ?>
+            </text>
+
+            <rect x="260"
+                  y="<?= $i * 45 + 10 ?>"
+                  width="<?= (int) $usluga['popularnosc'] * 3 ?>"
+                  height="30"
+                  fill="#1a0c53"
+                  rx="4"/>
+
+            <text x="<?= 270 + (int) $usluga['popularnosc'] * 3 ?>"
+                  y="<?= $i * 45 + 30 ?>">
+                <?= (int) $usluga['popularnosc'] ?>
+            </text>
+
+        <?php endforeach; ?>
+
+    </svg>
 </section>
 
     </main>

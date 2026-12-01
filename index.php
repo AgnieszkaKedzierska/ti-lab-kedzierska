@@ -131,6 +131,7 @@ $cennik = $pdo->query(
 <section id="cennik">
     <h2>Cennik usług</h2>
 
+    <p id="status" role="status"></p>
     <table class="price-table">
         <thead>
             <tr>
@@ -139,7 +140,7 @@ $cennik = $pdo->query(
             </tr>
         </thead>
 
-        <tbody>
+        <tbody id="cennik-tbody">
             <?php foreach ($cennik as $usluga): ?>
                 <tr>
                     <td>
